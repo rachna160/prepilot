@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PrepPilot – Practice Smart. Prepare Better. Get Hired.</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="top">
+    <a class="logo" href="index.html">✈ PrepPilot</a>
+    <nav>
+        <a href="#features">Features</a>
+        <a href="#companies">Companies</a>
+        <a href="#how">How it works</a>
+        <a class="btn sm" href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Prepare Smarter. Perform Better. Get Placement Ready.</h1>
+    <p>
+        PrepPilot helps students practise aptitude, technical and HR questions, take timed tests, and track real performance.
+        <i>Practice Smart. Prepare Better. Get Hired.</i>
+    </p>
+    <div class="row c">
+        <a class="btn" href="aptitude.html">Start Practicing</a>
+        <a class="btn ghost" href="companies.html">Explore Companies</a>
+    </div>
+</section>
+
+<section id="features" class="wrap">
+    <h2>Features</h2>
+    <div class="grid3">
+
+        <div class="card">
+            <h3>⏱ Timed aptitude tests</h3>
+            <p>Navigator, review marks, negative marking, auto-submit.</p>
+        </div>
+
+        <div class="card">
+            <h3>💡 Technical Q&amp;A</h3>
+            <p>Answers across C++, Java, Python, DBMS, OS, CN and DSA.</p>
+        </div>
+
+        <div class="card">
+            <h3>💻 Coding practice</h3>
+            <p>Problems with hints and solutions (execution simulated).</p>
+        </div>
+
+        <div class="card">
+            <h3>🎤 Mock interview</h3>
+            <p>Keyword-based feedback on HR answers.</p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Analytics</h3>
+            <p>Charts computed from your actual test data.</p>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Readiness score</h3>
+            <p>An estimated practice indicator out of 100.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="companies" class="wrap">
+    <h2>Prepare for top recruiters</h2>
+    <div class="grid5" id="co"></div>
+</section>
+
+<section class="wrap">
+    <h2>Question bank (live counts from this app's dataset)</h2>
+    <div class="grid4" id="st"></div>
+</section>
+
+<section id="how" class="wrap">
+    <h2>How it works</h2>
+    <div class="grid4">
+
+        <div class="card">
+            <b>1. Practice</b>
+            <p>Learn from curated questions.</p>
+        </div>
+
+        <div class="card">
+            <b>2. Test</b>
+            <p>Take timed tests.</p>
+        </div>
+
+        <div class="card">
+            <b>3. Evaluate</b>
+            <p>See accuracy and weak topics.</p>
+        </div>
+
+        <div class="card">
+            <b>4. Improve</b>
+            <p>Follow recommendations, repeat.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer class="foot">
+    © PrepPilot – student practice project. Questions are curated/commonly reported practice items, not official company questions.
+</footer>
+
+<script src="js/questions.js"></script>
+
+<script>
+document.getElementById('co').innerHTML = COMPANIES.map(c => `
+    <a class="card co" href="companies.html">${c.n}</a>
+`).join('');
+
+document.getElementById('st').innerHTML = [
+    ['Aptitude', APT.length],
+    ['Technical', TECH.length],
+    ['HR', HR.length],
+    ['Coding', CODE.length]
+].map(([a, b]) => `
+    <div class="card stat">
+        <b>${b}</b>
+        <span>${a} questions</span>
+    </div>
+`).join('');
+
+try {
+    document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('pp_theme')) || '';
+} catch(e) {}
+</script>
+
+</body>
+</html>

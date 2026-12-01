@@ -1,0 +1,199 @@
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.side {
+    width: 230px;
+    background: var(--card);
+    border-right: 1px solid var(--bd);
+    padding: 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.side nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    overflow: auto;
+}
+
+.side nav a {
+    padding: 9px 12px;
+    border-radius: 10px;
+    color: var(--tx);
+}
+
+.side nav a:hover {
+    background: var(--bg);
+}
+
+.side nav a.on {
+    background: var(--pr);
+    color: #fff;
+}
+
+.sidefoot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.main {
+    flex: 1;
+    padding: 24px;
+    min-width: 0;
+    max-width: 1100px;
+}
+
+.burger {
+    display: none;
+}
+
+.bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.timer {
+    margin-left: auto;
+    font-weight: 700;
+    background: var(--nv);
+    color: #fff;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+}
+
+.opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--tx);
+    cursor: pointer;
+    font: inherit;
+}
+
+.opt:hover,
+.opt.sel {
+    border-color: var(--pr);
+    background: rgba(91, 63, 209, .1);
+}
+
+.opt.good {
+    background: rgba(22, 163, 74, .18);
+    border-color: var(--ok);
+}
+
+.opt.bad {
+    background: rgba(220, 38, 38, .15);
+    border-color: var(--no);
+}
+
+.pal {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.pal button {
+    padding: 8px;
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--tx);
+    cursor: pointer;
+}
+
+.pal .ans {
+    background: var(--ok);
+    color: #fff;
+}
+
+.pal .rev {
+    background: var(--am);
+    color: #000;
+}
+
+.pal .cur {
+    outline: 2px solid var(--pr);
+}
+
+.meter {
+    height: 10px;
+    background: var(--bd);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.meter i {
+    display: block;
+    height: 100%;
+    background: var(--pr);
+}
+
+.big {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--pr);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td,
+th {
+    padding: 8px;
+    border-bottom: 1px solid var(--bd);
+    text-align: left;
+}
+
+.note {
+    background: rgba(245, 158, 11, .15);
+    border-left: 4px solid var(--am);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+details {
+    margin: 8px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.good {
+    color: var(--ok);
+}
+
+.bad {
+    color: var(--no);
+}
+
+canvas {
+    max-height: 280px;
+}
